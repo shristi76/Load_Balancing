@@ -1,70 +1,164 @@
-# Getting Started with Create React App
+# 🖥️ Load Balanced Node.js & React Application with Round Robin Technique and  Master-Slave Database
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-## Available Scripts
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Overview
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+This project demonstrates a **load balanced web application** using **Node.js**, **React.js**, and **MySQL**.  
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+It implements:
 
-### `npm test`
+- **Application Load Balancing** across two backend servers  
+- **Master-Slave Database Load Balancing** with replication  
+- A **React frontend** to add and fetch users  
+- Clean UI and environment variable configuration  
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+**Workflow**:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. Add a user → stored in **Master DB**  
+2. Data replicated to **Slave1 & Slave2**  
+3. Fetch users → data served from slave DBs  
+4. Popups show which server handled the request  
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## Features
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- **Application Load Balancing** – Round-robin request distribution  
+- **Database Load Balancing** – Writes → Master, Reads → Slaves  
+- **Frontend in React.js** – Add and fetch users with a professional UI  
+- **Environment Variables** – `.env` stores database credentials  
+- **Fault Tolerance Demo** – Stop a backend server → app still works  
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Tech Stack
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+| Layer           | Technology           |
+|-----------------|--------------------|
+| Frontend        | React.js           |
+| Backend         | Node.js + Express  |
+| Database        | MySQL              |
+| Load Balancer   | Node.js + Axios    |
+| Styling         | CSS                |
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Installation
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### 1️⃣ Clone Repository
 
-### Code Splitting
+```bash
+git clone https://github.com/shristi76/Load_Balancing.git
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+cd frontend
+download dependencies
 
-### Analyzing the Bundle Size
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Create a .env file:
+MASTER_DB_PASSWORD=your_master_password
+SLAVE_DB_PASSWORD=your_slave_password
+```
 
-### Making a Progressive Web App
+## 2️⃣ Backend Setup
+```bash
+cd load_balancing
+cd backend
+npm i express dotenv cors mysql2 
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Create MySQL databases:
+CREATE DATABASE master;
+CREATE DATABASE slave1;
+CREATE DATABASE slave2;
 
-### Advanced Configuration
+CREATE TABLE master.users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(50)
+);
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+CREATE TABLE slave1.users LIKE master.users;
+CREATE TABLE slave2.users LIKE master.users;
 
-### Deployment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+start backend server
+Open three terminals:
 
-### `npm run build` fails to minify
+node server1.js
+node server2.js
+node loadBalancer.js
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### 3️⃣ Frontend setup
+```bash
+cd frontend
+npm install
+npm start
+
+```
+
+### Usage
+
+1.Add User – Enter a name → stored in Master → replicated to Slaves
+
+2.Fetch Users – Click to see users → popup shows which server responded
+
+3.Check Load Balancing – Multiple fetches alternate between Server 1 & Server 2
+
+
+## Demo
+
+
+
+---
+
+<img src="https://github.com/user-attachments/assets/b6cabb19-c576-4fde-bc9f-85e40e1806d9" alt="Add User" width="800"/>
+
+---
+
+
+<img src="https://github.com/user-attachments/assets/1a75ed49-6763-4c4c-9e2b-56dc746a518a" alt="Fetch Users" width="800"/>
+
+.--
+
+
+
+<img src="https://github.com/user-attachments/assets/dcfe2e0c-5489-4ea1-a0df-00c810cffc79" alt="Load Balancer Console" width="900"/>
+
+---
+
+
+
+<img src="https://github.com/user-attachments/assets/0ecd5a3a-4e89-411d-8e48-91b1b8764f90" alt="Master DB" width="900"/>
+
+---
+
+
+<img src="https://github.com/user-attachments/assets/e5434944-455c-4793-a7c8-2280aff4e71b" alt="Slave DBs" width="900"/>
+
+---
+
+### Future Improvements
+
+1.Automatic MySQL replication
+
+2.Backend health checks and server status indicator
+
+3.Authentication using JWT
+
+4.Request logging and analytics
+
+---
+### License
+
+This project is open source under MIT License.
+
+
+
+
+
+
